@@ -1,0 +1,8 @@
+=== PCA Embedding Compression Results (1536d) ===
+ dim  compression  recall_1  recall_10
+  32         48.0      0.36      0.485
+  64         24.0      0.52      0.623
+ 128         12.0      0.68      0.739
+ 256          6.0      0.78      0.799
+ 384          4.0      0.74      0.797
+ 512          3.0      0.75      0.801
