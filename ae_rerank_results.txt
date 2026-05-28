@@ -1,0 +1,6 @@
+=== Autoencoder Reranking Dimension Sweep Results (K=50) ===
+ dim  K  recall_10
+ 128 50      0.637
+ 256 50      0.672
+ 384 50      0.682
+ 512 50      0.688
