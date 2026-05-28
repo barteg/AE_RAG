@@ -1,0 +1,15 @@
+=== Advanced Autoencoder Combination Benchmark Results ===
+                            Experiment  Dimension SQ8 (Quantized) Dynamic K Avg K Budget Compression Recall@10
+              Standard AE (256d, K=50)        256              No        No         50.0        6.0x    65.20%
+        Standard AE + SQ8 (256d, K=50)        256             Yes        No         50.0       24.0x    66.10%
+        Standard AE + Dynamic K (256d)        256              No       Yes         21.8        6.0x    64.70%
+  Standard AE + SQ8 + Dynamic K (256d)        256             Yes       Yes         21.9       24.0x    65.80%
+Matryoshka AE (MAE) (128d slice, K=50)        128              No        No         50.0       12.0x    60.60%
+ Matryoshka AE (MAE) (64d slice, K=50)         64              No        No         50.0       24.0x    62.30%
+ Matryoshka AE (MAE) (32d slice, K=50)         32              No        No         50.0       48.0x    54.00%
+          MAE + SQ8 (128d slice, K=50)        128             Yes        No         50.0       48.0x    61.30%
+           MAE + SQ8 (64d slice, K=50)         64             Yes        No         50.0       96.0x    61.10%
+          MAE + Dynamic K (128d slice)        128              No       Yes         21.6       12.0x    61.00%
+           MAE + Dynamic K (64d slice)         64              No       Yes         21.6       24.0x    62.40%
+    MAE + SQ8 + Dynamic K (128d slice)        128             Yes       Yes         21.6       48.0x    61.60%
+     MAE + SQ8 + Dynamic K (64d slice)         64             Yes       Yes         21.7       96.0x    60.50%
