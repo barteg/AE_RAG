@@ -7,6 +7,7 @@ training:
   batch_size: 64
   learning_rate: 0.001
   device: "cpu"
+  weights_path: "./autoencoder.pth"
 
 chroma:
   collection_name: "compressed_embeddings"

@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import torch
 import numpy as np
 import pandas as pd
@@ -7,7 +11,6 @@ from autoencoder.model import Autoencoder
 from data.loader import get_dataloader
 from training.trainer import train_autoencoder
 from sklearn.metrics.pairwise import cosine_similarity
-import os
 
 def calculate_recall_at_k(original_scores, compressed_scores, k=10):
     recall_scores = []
@@ -28,25 +31,29 @@ def sweep():
     input_dim = 1536
     embeddings = df.iloc[:, :input_dim].values.astype(np.float32)
     
+    # Split embeddings: 80% database, remaining 20% (up to 100) queries to prevent bias
+    split_idx = int(len(embeddings) * 0.8)
+    db_embeddings = embeddings[:split_idx]
+    query_embeddings = embeddings[split_idx:split_idx+100]
+    
     test_dims = [32, 64, 128, 256, 384, 512]
     results = []
     
-    # Precompute original similarities for 100 queries
-    test_queries = embeddings[:100]
-    orig_sims = cosine_similarity(test_queries, embeddings)
+    # Precompute original similarities for 100 queries against database
+    orig_sims = cosine_similarity(query_embeddings, db_embeddings)
 
     for dim in test_dims:
         print(f"\nEvaluating Bottleneck Dim: {dim}")
         model = Autoencoder(input_dim, dim)
-        dataloader = get_dataloader(embeddings, batch_size=64)
+        dataloader = get_dataloader(db_embeddings, batch_size=64)
         
-        # Quick train for each dim
+        # Quick train for each dim on db_embeddings
         train_autoencoder(model, dataloader, epochs=20, lr=0.001)
         
         model.eval()
         with torch.no_grad():
-            latent_embeddings = model.encoder(torch.FloatTensor(embeddings)).numpy()
-            latent_queries = model.encoder(torch.FloatTensor(test_queries)).numpy()
+            latent_embeddings = model.encoder(torch.FloatTensor(db_embeddings)).numpy()
+            latent_queries = model.encoder(torch.FloatTensor(query_embeddings)).numpy()
             
         latent_sims = cosine_similarity(latent_queries, latent_embeddings)
         

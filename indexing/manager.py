@@ -4,7 +4,10 @@ from chromadb.config import Settings
 class ChromaManager:
     def __init__(self, collection_name, persist_directory="./chroma_db"):
         self.client = chromadb.PersistentClient(path=persist_directory)
-        self.collection = self.client.get_or_create_collection(name=collection_name)
+        self.collection = self.client.get_or_create_collection(
+            name=collection_name,
+            metadata={"hnsw:space": "cosine"}
+        )
 
     def add_embeddings(self, embeddings, ids, metadatas=None):
         """

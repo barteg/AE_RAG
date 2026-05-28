@@ -44,11 +44,19 @@ def main():
     index_embeddings = embeddings[split_idx:]
     index_texts = texts[split_idx:]
     
-    # 1. Train Autoencoder
-    print("Training Autoencoder on real embeddings...")
+    # 1. Train or Load Autoencoder
+    weights_path = config['training'].get('weights_path', None)
     model = Autoencoder(input_dim, bottleneck_dim)
-    dataloader = get_dataloader(train_embeddings, batch_size=batch_size)
-    trained_model = train_autoencoder(model, dataloader, epochs=epochs, lr=lr, device=device)
+    
+    if weights_path and os.path.exists(weights_path):
+        print(f"Loading pre-trained model weights from: {weights_path}")
+        model.load_state_dict(torch.load(weights_path, map_location=device))
+        model.to(device)
+        trained_model = model
+    else:
+        print("Training Autoencoder on real embeddings...")
+        dataloader = get_dataloader(train_embeddings, batch_size=batch_size)
+        trained_model = train_autoencoder(model, dataloader, epochs=epochs, lr=lr, device=device, save_path=weights_path)
     
     # 2. Setup ChromaDB
     if os.path.exists(config['chroma']['persist_directory']):

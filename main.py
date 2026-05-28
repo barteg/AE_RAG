@@ -34,11 +34,20 @@ def main():
     train_embeddings = generate_synthetic_data(num_train, input_dim)
     index_embeddings = generate_synthetic_data(num_index, input_dim)
     
-    # 3. Train Autoencoder
-    print("Initializing and training Autoencoder...")
+    import os
+    weights_path = config['training'].get('weights_path', None)
+    
+    # 3. Train or Load Autoencoder
     model = Autoencoder(input_dim, bottleneck_dim)
-    dataloader = get_dataloader(train_embeddings, batch_size=batch_size)
-    trained_model = train_autoencoder(model, dataloader, epochs=epochs, lr=lr, device=device)
+    if weights_path and os.path.exists(weights_path):
+        print(f"Loading pre-trained model weights from: {weights_path}")
+        model.load_state_dict(torch.load(weights_path, map_location=device))
+        model.to(device)
+        trained_model = model
+    else:
+        print("Training Autoencoder...")
+        dataloader = get_dataloader(train_embeddings, batch_size=batch_size)
+        trained_model = train_autoencoder(model, dataloader, epochs=epochs, lr=lr, device=device, save_path=weights_path)
     
     # 4. Initialize ChromaDB
     print("Initializing ChromaDB and indexing compressed vectors...")
