@@ -1,0 +1,7 @@
+=== PCA vs Autoencoder Scaling Benchmark (128d bottleneck, K=50) ===
+ db_size  pca_recall  ae_recall   gap
+     200       0.924      0.703 0.221
+     500       0.849      0.769 0.080
+    1000       0.831      0.723 0.108
+    1500       0.797      0.691 0.106
+    2000       0.785      0.699 0.086
