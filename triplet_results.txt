@@ -1,0 +1,8 @@
+=== Triplet Loss Embedding Compression Results (1536d) ===
+ dim  compression  recall_1  recall_10
+  32         48.0      0.09      0.283
+  64         24.0      0.12      0.310
+ 128         12.0      0.09      0.304
+ 256          6.0      0.15      0.321
+ 384          4.0      0.15      0.325
+ 512          3.0      0.11      0.299
