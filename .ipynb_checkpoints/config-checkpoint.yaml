@@ -1,0 +1,14 @@
+model:
+  input_dim: 384
+  bottleneck_dim: 64
+  
+training:
+  epochs: 50
+  batch_size: 64
+  learning_rate: 0.001
+  device: "cpu"
+  weights_path: "./autoencoder.pth"
+
+chroma:
+  collection_name: "compressed_embeddings"
+  persist_directory: "./chroma_db"
