@@ -19,6 +19,17 @@ This project implements a two-stage retrieval pipeline using a PyTorch Autoencod
 - `training/`: Model training logic.
 - `config.yaml`: Hyperparameters and configuration.
 
+## Dataset
+
+The benchmark evaluation uses the **20 Newsgroups** dataset (via `sklearn.datasets`). 
+*   **Size:** 2,500 text samples (headers, footers, and quotes removed).
+*   **Embedding Generation:** To simulate high-dimensional 1536d embeddings (similar to OpenAI's `text-embedding-ada-002`), the dataset is encoded using two 768d `SentenceTransformer` models (`all-mpnet-base-v2` and `multi-qa-mpnet-base-dot-v1`) and concatenated along the feature axis.
+
+You can download and generate the test embeddings by running:
+```bash
+python scripts/download_data.py
+```
+
 ## Usage
 
 (Coming soon: reproduction script and training data examples)
