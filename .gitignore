@@ -8,4 +8,6 @@ venv/
 ENV/
 chroma_db/
 plots/*.png
+!plots/latency_vs_recall.png
+!plots/pca_dim_sweep.png
 data/*.csv
